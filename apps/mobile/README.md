@@ -59,13 +59,13 @@ Expo configuration uses display name `LAUPAY`, Android package `com.laupay.app`,
 
 The repository also has a manual GitHub Actions workflow named **LAUPAY Android APK**. Run it from the Actions tab to build and download the `laupay-android-apk` artifact. It uses an Ubuntu x64 runner, performs typecheck/lint, generates native Android files with Expo prebuild, builds the release variant, and verifies the signature and package ID. The generated release-variant APK is signed with the Android debug keystore for internal installation/testing only; it is not signed with a production key and must not be submitted to Google Play. Production signing requires a separately provisioned, securely managed keystore. The current API default is the live LAUPAY API; use an authorized staging endpoint and test account for app validation, and do not test real-money flows or production customer data.
 
-The current workflow pins compile/target SDK to Android API 36 and Build Tools `36.0.0` using `expo-build-properties`. The hosted runner's SDK Manager did not provide platform API 37 during the first build attempt.
+Expo SDK 58 native modules require compile SDK 37, while the app remains on target SDK 36. Android 17's API 37 SDK is currently a preview ([Android 17 SDK setup](https://developer.android.com/about/versions/17/setup-sdk)). The Ubuntu runner publishes its platform package as `android-37.0`, but Gradle expects `android-37`; the workflow installs the preview package and creates that alias ([runner-images issue](https://github.com/actions/runner-images/issues/13859)).
 
 ## Verification record
 
 ### Android build setup — 10 December 2026
 
-On the `main` baseline `222dd02`, `npm ci`, `npm run typecheck`, `npm run lint`, `npx expo install --check`, Android `expo prebuild`, `actionlint` and `git diff --check` passed. The manual APK workflow uses a hosted Ubuntu x64 runner; the artifact is not checked into the repository.
+On the current `fix/android-platform-36` working tree, `npm ci`, `npm run typecheck`, `npm run lint`, `npx expo install --check`, Android `expo prebuild`, `actionlint` and `git diff --check` passed. The manual APK workflow uses a hosted Ubuntu x64 runner; the API 37 runner fix is awaiting its hosted build rerun.
 
 `npm audit fix` ran without `--force` and removed the critical `cross-spawn` advisory. Three moderate `minimatch` advisories remain through Expo's fingerprint dependency. The forced fix would downgrade Expo to SDK 52, so it was not applied.
 

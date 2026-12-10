@@ -42,17 +42,7 @@
       "expo-web-browser",
       "expo-notifications",
       "expo-sharing",
-      "expo-status-bar",
-      [
-        "expo-build-properties",
-        {
-          "android": {
-            "compileSdkVersion": 36,
-            "targetSdkVersion": 36,
-            "buildToolsVersion": "36.0.0"
-          }
-        }
-      ]
+      "expo-status-bar"
     ],
     "experiments": {
       "typedRoutes": true
