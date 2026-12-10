@@ -55,9 +55,19 @@ The mobile app reads the real EAS project ID from Expo config; `app.json` now li
 
 ## Android identity and build
 
-Expo configuration uses display name `LAUPAY`, Android package `com.laupay.app`, scheme `laupay`, portrait orientation and the generated LAUPAY assets in `assets/images/`. No APK/AAB has been built or verified in the current sandbox session. A successful TypeScript check or Expo web export is not evidence of a native Android build.
+Expo configuration uses display name `LAUPAY`, Android package `com.laupay.app`, scheme `laupay`, portrait orientation and the generated LAUPAY assets in `assets/images/`. The EAS project is linked in `app.json`; `eas.json` defines an internal `preview` APK profile and a `production` AAB profile. Use `eas build --platform android --profile preview` from `apps/mobile` after logging into the linked Expo account.
 
-## Current verification
+The repository also has a manual GitHub Actions workflow named **LAUPAY Android APK**. Run it from the Actions tab to build and download the `laupay-android-apk` artifact. It uses an Ubuntu x64 runner, performs typecheck/lint, generates native Android files with Expo prebuild, builds the release variant, and verifies the signature and package ID. The generated release-variant APK is signed with the Android debug keystore for internal installation/testing only; it is not signed with a production key and must not be submitted to Google Play. Production signing requires a separately provisioned, securely managed keystore. The current API default is the live LAUPAY API; use an authorized staging endpoint and test account for app validation, and do not test real-money flows or production customer data.
+
+## Verification record
+
+### Android build setup — 10 December 2026
+
+On the `main` baseline `222dd02`, `npm ci`, `npm run typecheck`, `npm run lint`, `npx expo install --check`, Android `expo prebuild`, `actionlint` and `git diff --check` passed. The manual APK workflow uses a hosted Ubuntu x64 runner; the artifact is not checked into the repository.
+
+`npm audit fix` ran without `--force` and removed the critical `cross-spawn` advisory. Three moderate `minimatch` advisories remain through Expo's fingerprint dependency. The forced fix would downgrade Expo to SDK 52, so it was not applied.
+
+The validation below records an earlier source-only check:
 
 As of commit `19c02d6`:
 
