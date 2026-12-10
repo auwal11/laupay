@@ -59,6 +59,8 @@ Expo configuration uses display name `LAUPAY`, Android package `com.laupay.app`,
 
 The repository also has a manual GitHub Actions workflow named **LAUPAY Android APK**. Run it from the Actions tab to build and download the `laupay-android-apk` artifact. It uses an Ubuntu x64 runner, performs typecheck/lint, generates native Android files with Expo prebuild, builds the release variant, and verifies the signature and package ID. The generated release-variant APK is signed with the Android debug keystore for internal installation/testing only; it is not signed with a production key and must not be submitted to Google Play. Production signing requires a separately provisioned, securely managed keystore. The current API default is the live LAUPAY API; use an authorized staging endpoint and test account for app validation, and do not test real-money flows or production customer data.
 
+The current workflow pins compile/target SDK to Android API 36 and Build Tools `36.0.0` using `expo-build-properties`. The hosted runner's SDK Manager did not provide platform API 37 during the first build attempt.
+
 ## Verification record
 
 ### Android build setup — 10 December 2026

@@ -35,7 +35,7 @@ jobs:
         uses: android-actions/setup-android@v4
 
       - name: Install Android platform and native build tools
-        run: sdkmanager --install "platforms;android-37" "build-tools;37.0.0" "ndk;27.1.12297006" "cmake;3.22.1"
+        run: sdkmanager --install "platforms;android-36" "build-tools;36.0.0" "ndk;27.1.12297006" "cmake;3.22.1"
 
       - name: Install JavaScript dependencies
         run: npm ci
@@ -59,8 +59,8 @@ jobs:
           set -euo pipefail
           apk="apps/mobile/android/app/build/outputs/apk/release/app-release.apk"
           test -s "$apk"
-          "$ANDROID_HOME/build-tools/37.0.0/apksigner" verify --verbose "$apk"
-          "$ANDROID_HOME/build-tools/37.0.0/aapt" dump badging "$apk" | grep -F "package: name='com.laupay.app'"
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose "$apk"
+          "$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging "$apk" | grep -F "package: name='com.laupay.app'"
         working-directory: .
 
       - name: Upload installable APK
