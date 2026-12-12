@@ -36,7 +36,7 @@ function LegalLayout({
 
       <main className="mx-auto max-w-4xl px-5 py-10 sm:px-8 sm:py-16">
         <div className="mb-8 border-b border-laupay-border pb-8 sm:mb-10 sm:pb-10">
-          <p className="eyebrow text-laupay-indigo">LAUPAY · Ibrahim Lau Provision Shop</p>
+          <p className="eyebrow text-laupay-indigo">LAUPAY · Legal information</p>
           <h1 className="mt-4 font-display text-3xl font-extrabold leading-tight tracking-[-.055em] text-laupay-indigo sm:text-5xl">{title}</h1>
           <p className="mt-5 max-w-2xl text-base leading-7 text-laupay-ink-muted">{intro}</p>
           <p className="mt-4 text-xs font-semibold text-laupay-ink-muted">Last updated: {LAST_UPDATED}</p>
@@ -47,7 +47,7 @@ function LegalLayout({
         </div>
 
         <footer className="mt-8 flex flex-col gap-3 border-t border-laupay-border pt-6 text-xs font-semibold text-laupay-ink-muted sm:flex-row sm:items-center sm:justify-between">
-          <span>LAUPAY · Ibrahim Lau Provision Shop</span>
+          <span>LAUPAY · Legal information</span>
           <span>Questions? Use the support channel in your LAUPAY account.</span>
         </footer>
       </main>

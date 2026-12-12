@@ -5,7 +5,7 @@ import { PrismaService } from '../../prisma/prisma.service';
 import { LedgerService } from '../ledger/ledger.service';
 import { NotificationsService } from '../notifications/notifications.service';
 
-export const TEST_CREDIT_NARRATIVE = 'Test credit — Ibrahim Lau Provision Shop';
+export const TEST_CREDIT_NARRATIVE = 'Test credit — LAUPAY';
 
 export interface GrantTestCreditOptions {
   adminId?: string;
@@ -84,7 +84,7 @@ export class CreditsService {
       userId,
       category: 'wallet',
       title: 'Test credit added',
-      body: `${formatNaira(amount)} test credit was added to your LAUPAY wallet by Ibrahim Lau Provision Shop for product testing.`,
+      body: `${formatNaira(amount)} test credit was added to your LAUPAY wallet by LAUPAY for product testing.`,
       metadata: { amount, entryId: entry.entryId, source, mode },
     });
 

@@ -806,7 +806,7 @@ onClick={() => { pauseForInteraction(); setActiveService(item.key); setDemoStage
         <div className="section-shell grid gap-9 md:grid-cols-[1.1fr_.9fr_.9fr] md:gap-12">
           <div>
             <div className="flex items-center gap-2.5"><FlowMark inverse /><span className="font-display text-[17px] font-extrabold tracking-[-.06em]">LAUPAY</span></div>
-            <p className="mt-4 max-w-xs text-sm leading-6 text-white/55">Simple digital services for everyday life, operated by Ibrahim Lau Provision Shop.</p>
+            <p className="mt-4 max-w-xs text-sm leading-6 text-white/55">Wallet, payments and everyday digital services — thoughtfully brought together by LAUPAY.</p>
           </div>
           <div>
             <p className="text-[11px] font-extrabold uppercase tracking-[.16em] text-[#F4B33F]">Explore</p>
@@ -821,7 +821,7 @@ onClick={() => { pauseForInteraction(); setActiveService(item.key); setDemoStage
             </div>
           </div>
           <p className="text-[10px] font-semibold text-white/30 md:col-span-3">
-            © 2026 LAUPAY — a service of Ibrahim Lau Provision Shop
+            © 2026 LAUPAY · Digital payments and everyday services
           </p>
         </div>
 

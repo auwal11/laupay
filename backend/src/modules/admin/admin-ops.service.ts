@@ -567,7 +567,7 @@ export class AdminOpsService {
         walletAccountId: wallet.id,
         amount: availableToRemove.toString(),
         reason: LedgerReason.REVERSAL,
-        narrative: 'Removal of remaining test credit — Ibrahim Lau Provision Shop',
+        narrative: 'Removal of remaining test credit — LAUPAY',
         source: 'test_balance_clear',
         mode: 'test',
         adminId: actor.adminId,

@@ -106,6 +106,9 @@ describe('transactionAlertEmail', () => {
     expect(rendered.html).toContain('NGN 450,000.50');
     expect(rendered.html).not.toContain('NGN 800000');
     expect(rendered.html).not.toContain('NGN 1250000');
+    expect(rendered.html).not.toContain('Ibrahim Lau Provision Shop');
+    expect(rendered.html).not.toContain('A service of');
+    expect(rendered.html).toContain('Everyday digital services. One simple flow.');
   });
 
   it('escapes user-controlled and provider-controlled fields in the HTML and links original/reversal references', () => {
@@ -240,7 +243,7 @@ describe('ledger/order alert deduplication', () => {
         direction: 'CREDIT',
         source: 'admin_test_credit',
         mode: 'test',
-        narrative: 'Test credit — Ibrahim Lau Provision Shop',
+        narrative: 'Test credit — LAUPAY',
         referenceType: 'AdminAdjustment',
         referenceId: 'admin-credit-1',
       },

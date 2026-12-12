@@ -63,7 +63,7 @@ export function RegisterPage() {
         <label className="flex items-start gap-2 text-sm text-laupay-ink-muted"><input type="checkbox" checked={termsAccepted} onChange={(e) => setTermsAccepted(e.target.checked)} className="mt-0.5 h-4 w-4 accent-laupay-indigo" /><span>I agree to the <Link to="/terms" className="font-medium text-laupay-indigo underline">Terms of Service</Link> and <Link to="/privacy" className="font-medium text-laupay-indigo underline">Privacy Policy</Link>.</span></label>
         {error && <ErrorMessage>{error}</ErrorMessage>}
         <div className="flex gap-2"><Button type="button" variant="secondary" onClick={() => { setError(null); setStep(1); }} disabled={submitting}>Back</Button><Button type="submit" fullWidth loading={submitting}>{submitting ? "Creating account…" : "Continue"}</Button></div>
-        <p className="text-center text-xs text-laupay-ink-muted">LAUPAY · Ibrahim Lau Provision Shop</p>
+        <p className="text-center text-xs text-laupay-ink-muted">LAUPAY · Digital payments and services</p>
       </form>}
       <p className="mt-6 border-t border-laupay-border pt-5 text-center text-sm text-laupay-ink-muted">Already have an account? <Link to="/login" className="font-medium text-laupay-indigo hover:underline">Log in</Link></p>
       <p className="mt-3 text-center text-xs text-laupay-ink-muted">Registration problem? <Link to="/support" state={{ sourcePage: "/register", category: "REGISTRATION" }} className="font-semibold text-laupay-indigo underline">Report it to Support</Link></p>

@@ -176,7 +176,7 @@ export function AdminUsersPage() {
           </div>
           <p className="mt-1 text-xs leading-5 text-laupay-ink-muted">
             Adds funds to this user's wallet and records an audit entry. Visible to the user as a
-            test credit from Ibrahim Lau Provision Shop.
+            LAUPAY test credit for product testing.
           </p>
           <form onSubmit={submitFund} className="mt-3 flex flex-wrap items-end gap-3">
             <div className="w-40">

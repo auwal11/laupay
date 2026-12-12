@@ -237,7 +237,7 @@ function FundUserCard() {
       <h2 className="text-sm font-semibold text-laupay-ink">Fund a user</h2>
       <p className="mt-1 text-xs leading-5 text-laupay-ink-muted">
         Search for an account, select it, and credit its wallet. Recorded in the ledger and audit
-        log; the user sees it as a test credit from Ibrahim Lau Provision Shop.
+        log; the user sees it as a LAUPAY test credit for product testing.
       </p>
 
       <form onSubmit={search} className="mt-3 flex flex-wrap items-end gap-3">

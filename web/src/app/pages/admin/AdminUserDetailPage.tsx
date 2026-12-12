@@ -453,7 +453,7 @@ export function AdminUserDetailPage() {
         <Card>
           <p className="text-xs font-medium uppercase tracking-wide text-laupay-ink-muted">Credit wallet</p>
           <p className="mt-1 text-xs leading-5 text-laupay-ink-muted">
-            Ledger-backed adjustment from Ibrahim Lau Provision Shop. Reversible only through the
+            Ledger-backed adjustment from LAUPAY. Reversible only through the
             ledger reversal workflow.
           </p>
           <form onSubmit={credit} className="mt-3 flex flex-col gap-3">

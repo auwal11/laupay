@@ -17,7 +17,7 @@ export interface LedgerEntryRequest {
   reason: LedgerReason;
   referenceType?: string;
   referenceId?: string;
-  /** Human-readable statement line, e.g. "Test credit — Ibrahim Lau Provision Shop". */
+  /** Human-readable statement line, e.g. "Test credit — LAUPAY". */
   narrative?: string;
   /** Machine source, e.g. "test_allocation", "order_payment". */
   source?: string;

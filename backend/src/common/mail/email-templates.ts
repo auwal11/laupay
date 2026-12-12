@@ -1,15 +1,13 @@
 import { firstNameFrom } from '../utils/name.util';
 
 /**
- * Central email copy. Every message shares one calm layout and a single legal
- * footer so brand/consistency never drifts between emails.
+ * Central email copy. Every message shares one calm layout and a consistent
+ * LAUPAY brand footer.
  *
  * Consumer brand: LAUPAY
- * Legal entity:   Ibrahim Lau Provision Shop
  */
 const BRAND = {
   name: 'LAUPAY',
-  legal: 'Ibrahim Lau Provision Shop',
   tagline: 'Everyday digital services. One simple flow.',
   indigo: '#171A4A',
   amber: '#F4B33F',
@@ -38,7 +36,6 @@ function layout(body: string): string {
       </div>
       <div style="margin-top:24px;padding-top:16px;border-top:1px solid ${BRAND.border};font-size:12px;line-height:1.7;color:${BRAND.muted};">
         <strong style="color:${BRAND.indigo};">${BRAND.name}</strong><br />
-        A service of ${BRAND.legal}<br />
         ${BRAND.tagline}
       </div>
     </div>
