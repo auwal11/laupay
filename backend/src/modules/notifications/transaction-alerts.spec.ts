@@ -85,6 +85,29 @@ describe('persistTransactionAlert', () => {
 });
 
 describe('transactionAlertEmail', () => {
+  it('formats transaction amounts and balances with thousands separators without losing meaningful decimals', () => {
+    const rendered = transactionAlertEmail({
+      fullName: 'Test Customer',
+      alertType: 'DEBIT',
+      title: 'Wallet debited',
+      body: 'NGN 800000.00 was debited from your wallet.',
+      amount: '800000.00',
+      currency: 'NGN',
+      transactionReference: 'TX-800000',
+      status: 'POSTED',
+      date: '2026-12-12T00:00:00.000Z',
+      supportEmail: 'support@example.test',
+      balanceBefore: '1250000.00',
+      availableBalance: '450000.50',
+    });
+
+    expect(rendered.html).toContain('NGN 800,000');
+    expect(rendered.html).toContain('NGN 1,250,000');
+    expect(rendered.html).toContain('NGN 450,000.50');
+    expect(rendered.html).not.toContain('NGN 800000');
+    expect(rendered.html).not.toContain('NGN 1250000');
+  });
+
   it('escapes user-controlled and provider-controlled fields in the HTML and links original/reversal references', () => {
     const rendered = transactionAlertEmail({
       fullName: '<script>alert(1)</script>',

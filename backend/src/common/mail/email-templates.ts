@@ -101,6 +101,27 @@ function escapeHtml(value: string): string {
   })[character] ?? character);
 }
 
+function formatAmount(value: string): string {
+  const normalized = value.trim().replace(/,/g, '');
+  const match = normalized.match(/^([+-]?)(\d+)(?:\.(\d+))?$/);
+  if (!match) return value;
+
+  const sign = match[1];
+  const integer = match[2].replace(/^0+(?=\d)/, '');
+  const groupedInteger = integer.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  const rawFraction = match[3] ?? '';
+  const fraction = /[1-9]/.test(rawFraction) ? rawFraction : '';
+  return `${sign}${groupedInteger}${fraction ? `.${fraction}` : ''}`;
+}
+
+function formatAmountsInBody(body: string, currency: string): string {
+  const currencyPattern = currency.toUpperCase() === 'NGN'
+    ? '(?:NGN\\s+|₦\\s*)'
+    : `${currency.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s+`;
+  const amountPattern = new RegExp(`(${currencyPattern})([+-]?[\\d,]+(?:\\.\\d+)?)`, 'gi');
+  return body.replace(amountPattern, (_match, prefix: string, amount: string) => `${prefix}${formatAmount(amount)}`);
+}
+
 /** Responsive transaction receipt/alert. All user- and provider-controlled fields are escaped. */
 export function transactionAlertEmail(input: {
   fullName: string;
@@ -134,8 +155,8 @@ export function transactionAlertEmail(input: {
     ['Service', input.service],
     ['Original reference', input.originalReference],
     ['Original transaction', input.originalTransactionId],
-    ['Balance before', input.balanceBefore ? `${input.currency} ${input.balanceBefore}` : undefined],
-    ['Available balance', input.availableBalance ? `${input.currency} ${input.availableBalance}` : undefined],
+    ['Balance before', input.balanceBefore ? `${input.currency} ${formatAmount(input.balanceBefore)}` : undefined],
+    ['Available balance', input.availableBalance ? `${input.currency} ${formatAmount(input.availableBalance)}` : undefined],
   ].filter((row): row is [string, string] => Boolean(row[1]));
   const detailRows = rows.map(([label, value]) => `
     <tr>
@@ -145,10 +166,10 @@ export function transactionAlertEmail(input: {
   const body = `
     <p style="margin:0 0 10px;font-size:14px;color:${BRAND.muted};">Hi ${escapeHtml(firstNameFrom(input.fullName))},</p>
     <h1 style="margin:0 0 12px;font-size:22px;line-height:1.3;color:${BRAND.indigo};">${safe(input.title)}</h1>
-    ${paragraph(safe(input.body))}
+    ${paragraph(safe(formatAmountsInBody(input.body, input.currency)))}
     <div style="margin:20px 0;background:${BRAND.surface};border-radius:12px;padding:18px;text-align:center;">
       <div style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:${BRAND.muted};">${escapeHtml(input.currency)} amount</div>
-      <div style="margin-top:6px;font-size:27px;line-height:1.2;font-weight:800;color:${amountColor};">${escapeHtml(input.currency)} ${safe(input.amount)}</div>
+      <div style="margin-top:6px;font-size:27px;line-height:1.2;font-weight:800;color:${amountColor};">${escapeHtml(input.currency)} ${escapeHtml(formatAmount(input.amount))}</div>
     </div>
     <table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;">${detailRows}</table>
     <p style="margin:18px 0 0;font-size:12px;line-height:1.6;color:${BRAND.muted};">If you did not authorize this activity, secure your account and contact <a href="mailto:${safe(input.supportEmail)}" style="color:${BRAND.indigo};font-weight:700;">${safe(input.supportEmail)}</a>.</p>
